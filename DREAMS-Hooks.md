@@ -12,7 +12,7 @@ _DEFAULT:_ `Dreams.Meta.EntityTakeDamage(self, ply, attacker, inflictor, dmg)`
 
 ### DREAMS:Draw(ply: LocalPlayer)  
 Called during RenderScene after SetupFog and CalcView, provides a 3D camera space. Draw other clientside models or effects here  
-_DEFAULT:_ Dreams.Meta.Draw(self, ply, DEBUG)  
+_DEFAULT:_ `Dreams.Meta.Draw(self, ply, DEBUG)`  
 - Automatically draws the room the player is in and other players  
 - DEBUG will draw the bounding boxes of all solids if set to 1, Face normals if set to 2, and Face Normals and the Bounding Boxes if set to 3
 
@@ -27,8 +27,8 @@ Called during RenderScene after all other render hooks and provides a 2D camera 
 Allows you to prevent default HUD elements from being rendered. See https://wiki.facepunch.com/gmod/GM:HUDShouldDraw
 
 ### DREAMS:CalcView(ply: LocalPlayer, view: table)
-Calculates the players view position by edting the table, see https://wiki.facepunch.com/gmod/Structures/CamData
-`DEFAULT:` Dreams.Meta.CalcView(self, ply, view) (no return necessary)
+Calculates the players view position by edting the table, see https://wiki.facepunch.com/gmod/Structures/CamData  
+DEFAULT: `Dreams.Meta.CalcView(self, ply, view) (no return necessary)`
 - Calculates the players view at their position with the default height (64)
 
 ### DREAMS:RenderScene(ply)
@@ -57,9 +57,9 @@ Works like GM:SetupWorldFog(), use render.Fog* functions and return true to fini
 
 ### DREAMS:EntityEmitSound(tbl)
 Allows manipulation of clientside sounds while dreaming. Return false to prevent  
-See https://wiki.facepunch.com/gmod/GM:EntityEmitSound
-Due to EmitSounds limitations, not all sounds can be accessed or prevented, which is extremely unfortunate 
-_DEFAULT_: Dreams.Meta.EntityEmitSound(self, tbl)
+See https://wiki.facepunch.com/gmod/GM:EntityEmitSound  
+Due to EmitSounds limitations, not all sounds can be accessed or prevented, which is extremely unfortunate    
+_DEFAULT_: `Dreams.Meta.EntityEmitSound(self, tbl)`
 - Will prevent all sounds except those emitted from LocalPlayer()
 
 ## SHARED
@@ -67,7 +67,7 @@ _DEFAULT_: Dreams.Meta.EntityEmitSound(self, tbl)
 Called once for every player on Server and the LocalPlayer on Client during the Think hook
 
 ### DREAMS:Start(ply)
-Called when a player starts a dream on Server or the LocalPlayer on Client. Responsible for player setup serverside
+Called when a player starts a dream on Server or the LocalPlayer on Client. Responsible for player setup serverside   
 _DEFAULT_: `Dreams.Meta.Start(self, ply)`
 - Setups the player's positioning in the real world so the player can be networked. You would normally want to call this unless you know what your doing
 
@@ -75,14 +75,14 @@ _DEFAULT_: `Dreams.Meta.Start(self, ply)`
 Called when a player ends a dream on Server or the LocalPlayer on Client.
 
 ### DREAMS:SwitchWeapon(ply, old, new) `PREDICTED`
-Return true to prevent the player from switching their weapon. Switching to nothing will still call this hook
+Return true to prevent the player from switching their weapon. Switching to nothing will still call this hook   
 _DEFAULT_: `Dreams.Meta.SwitchWeapon(self, ply, old, new)`
 - Prevents the player from switching to anything except nothing
 
 ## Move Hooks
 ## DREAMS:StartMove(ply, mv, cmd) `PREDICTED`
-Called at the start of a move command, setup the players velocity and process their input here
-See https://wiki.facepunch.com/gmod/GM:SetupMove
+Called at the start of a move command, setup the players velocity and process their input here         
+See https://wiki.facepunch.com/gmod/GM:SetupMove       
 StartMove can be replaced with DREAMS.StartMoveFly ex. `DREAMS.StartMove = DREAMS.StartMoveFly` either for debugging or for gameplay
 
 ## DREAMS:DoMove(ply, mv) `PREDICTED`
