@@ -9,7 +9,9 @@ With Dreams, most rooms are created out of props for the models, and a predefine
 First thing you need to do is create a room. `rain_hallway.vmf` is provided in the GitHub release as an example if you need something to just follow along.  
 After creating your room, make sure your VMF file is saved somewhere in your garrysmod/maps/ folder; This is important for the future steps.
    
-## VMF Entities
+## VMF Collision and Entities
+Any face that is not textured NoDraw will be considered when converting to physics, i.e. PlayerClips, Hints, etc. and should be removed if needed. Its good practice to also create a separate VMF from the Propper Model for the physics model, as this will allow you fine-tune the models collision without losing the source to your prop model.
+
 In your VMF you can include (entities not listed will simply be ignored): 
 * light and light_spot, 
 * info_teleport_destination, 
