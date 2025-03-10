@@ -80,9 +80,10 @@ _DEFAULT_: `Dreams.Meta.SwitchWeapon(self, ply, old, new)`
 - Prevents the player from switching to anything except nothing
 
 ### DREAMS:SetupDataTables()
-If defined, will automatically create a DREAMS.NetEntity for easy networking. Will be available right before DREAMS:Init() and re-created if cleaned up
-Use [self:NetworkVar(type, slot, name)](https://wiki.facepunch.com/gmod/Entity:NetworkVar) to create Get(name) & Set(name) functions
-`Note: Int Slot 0 is reserved to mark the dreams_entity to the associated dream, start with 1 instead`
+If defined, will automatically create a DREAMS.NetEntity for easy networking.   
+Will be available right before DREAMS:Init() and re-created if cleaned up  
+Use [self:NetworkVar(type, slot, name)](https://wiki.facepunch.com/gmod/Entity:NetworkVar) to create Get(name) & Set(name) functions  
+`Note: Int Slot 0 is reserved to mark the dreams_entity to the associated dream, start with 1 instead`  
 
 ## Move Hooks
 ### DREAMS:StartMove(ply, mv, cmd) `PREDICTED`
