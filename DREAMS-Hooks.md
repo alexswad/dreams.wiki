@@ -79,14 +79,19 @@ Return true to prevent the player from switching their weapon. Switching to noth
 _DEFAULT_: `Dreams.Meta.SwitchWeapon(self, ply, old, new)`
 - Prevents the player from switching to anything except nothing
 
+### DREAMS:SetupDataTables()
+If defined, will automatically create a DREAMS.NetEntity for easy networking. Will be available right before DREAMS:Init() and re-created if cleaned up
+Use [self:NetworkVar(type, slot, name)](https://wiki.facepunch.com/gmod/Entity:NetworkVar) to create Get(name) & Set(name) functions
+`Note: Int Slot 0 is reserved to mark the dreams_entity to the associated dream, start with 1 instead`
+
 ## Move Hooks
-## DREAMS:StartMove(ply, mv, cmd) `PREDICTED`
+### DREAMS:StartMove(ply, mv, cmd) `PREDICTED`
 Called at the start of a move command, setup the players velocity and process their input here         
 See https://wiki.facepunch.com/gmod/GM:SetupMove       
 StartMove can be replaced with DREAMS.StartMoveFly ex. `DREAMS.StartMove = DREAMS.StartMoveFly` either for debugging or for gameplay
 
-## DREAMS:DoMove(ply, mv) `PREDICTED`
+### DREAMS:DoMove(ply, mv) `PREDICTED`
 Called to setup the origin of a move command, all collisions are done here.
 
-## DREAMS:FinishMove(ply, mv) `PREDICTED`
+### DREAMS:FinishMove(ply, mv) `PREDICTED`
 Called to set movement data to the player
