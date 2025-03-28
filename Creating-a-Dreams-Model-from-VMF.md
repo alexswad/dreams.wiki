@@ -34,5 +34,5 @@ DREAMS: Generated DREAMINFO bin garrysmod/data/dreams/rain_hallway.dat
 ```
 Navigate to your `garrysmod/data/dreams` folder and find the listed files.  
 Rename the `.dat` folder to `.phy`, and add an ending (such as '_dream.phy') to differentiate it from your Propper's .phy model. Place it in a folder under `models/` of your choosing, preferably with the model itself.   
-`With recent GMod updates, dream files can also be placed in the data_static/ folder as .dat, which may be more preferable for Workshop uploads`
+`With recent GMod updates, dream files can also be placed in the data_static/ folder as .dat, which may be more preferable for Workshop uploads`  
 Remove the .txt from the `.usd.txt` file and set it aside for later.
